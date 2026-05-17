@@ -1,0 +1,119 @@
+
+
+<!DOCTYPE html><html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبتي ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('images/WhatsApp Image 2025-02-23 at 2.47.11 PM (1).jpeg') no-repeat center center/cover;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+        }
+        h1 {
+            color: #ff4d6d;
+        }
+        p {
+            font-size: 18px;
+            color: #333;
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        button:hover {
+            background: #ff1a4d;
+        }
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: floatUp 1s linear forwards;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-50px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="images/WhatsApp Image 2025-02-23 at 2.47.11 PM (2).jpeg" alt="حبيبتي" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 10px; box-shadow: 0px 0px 15px rgba(0,0,0,0.3); animation: fadeIn 1.5s ease-in-out;">
+        <h1>إلى حبيبتي ❤️</h1>
+        <p id="message">إنتِ أجمل حاجة في حياتي! 😍</p>
+        <button onclick="changeMessage()">اضغطي هنا يا عمري</button>
+    </div>
+    <audio id="loveSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+    <script>
+        function changeMessage() {
+            let messages = [
+                "إنتِ النور اللي بيضوي حياتي! ✨",
+                "بحبك قد الدنيا وما فيها! 💖",
+                "معاكي كل لحظة بتبقى أجمل! 😘",
+                "إنتِ سر سعادتي وفرحتي! ❤️",
+                "وأنا قلبي مش مستعد يشوفك بتمشي بشعرك، ده هيبقى آخر يوم ليا في الحياة! 😳❤️"
+            ];
+            let messageElement = document.getElementById("message");
+            messageElement.style.opacity = 0;
+            messageElement.style.transform = "translateY(-10px)";
+            setTimeout(() => {
+                let randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                messageElement.innerText = randomMessage;
+                messageElement.style.opacity = 1;
+                messageElement.style.transform = "translateY(0)";
+            }, 500);document.getElementById("loveSound").play();
+        createHearts(event);
+    }
+    function createHearts(event) {
+        let heart = document.createElement("span");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        document.body.appendChild(heart);
+        
+        let x = event.clientX;
+        let y = event.clientY;
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
+
